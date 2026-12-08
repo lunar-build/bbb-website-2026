@@ -216,6 +216,19 @@ add_action('wp_enqueue_scripts', function () {
 });
 
 /**
+ * The pattern library is public so the client and auditors can reach it without a
+ * login, but it's a design-system reference, not content — keep it out of search results.
+ */
+add_filter('wp_robots', function (array $robots) {
+    if (is_page_template('template-pattern-library.blade.php')) {
+        $robots['noindex'] = true;
+        $robots['nofollow'] = true;
+    }
+
+    return $robots;
+});
+
+/**
  * Relabel the built-in "Posts" post type as "News".
  *
  * @return void

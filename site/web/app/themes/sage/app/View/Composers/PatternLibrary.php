@@ -118,21 +118,22 @@ class PatternLibrary extends Composer
     }
 
     /**
-     * Gravity Forms fields as GF renders them (dev-only) — see App\Support\PatternLibraryForms.
+     * Gravity Forms fields as GF renders them — see App\Support\PatternLibraryForms.
      * Reaches the view as a lazy invokable, so the template calls it once.
      *
      * @return array{default: string, errors: string}|null
      */
     public function formFields(): ?array
     {
-        return WP_DEBUG && PatternLibraryForms::available() ? PatternLibraryForms::render() : null;
+        return PatternLibraryForms::available() ? PatternLibraryForms::render() : null;
     }
 
     /**
-     * Every `@props` component in resources/views/components/ for the dev-only
+     * Every component in resources/views/components/ that has a preview, for the public
      * "Components" section (non-component primitives are hand-maintained in
      * partials/pattern-library-styles.blade.php). Previews come from
-     * components/examples/{name}.blade.php; without one it lists a "no example yet" note.
+     * components/examples/{name}.blade.php; a component without one is left out, so
+     * the page never lists half-built entries.
      */
     public function components(): array
     {
@@ -140,11 +141,10 @@ class PatternLibrary extends Composer
 
         return collect(glob("{$path}/*.blade.php"))
             ->map(fn($file) => basename($file, '.blade.php'))
+            ->filter(fn($name) => view()->exists("components.examples.{$name}"))
             ->map(fn($name) => [
                 'name' => $name,
-                'html' => view()->exists("components.examples.{$name}")
-                    ? view("components.examples.{$name}")->render()
-                    : null,
+                'html' => view("components.examples.{$name}")->render(),
             ])
             ->sortBy('name')
             ->values()

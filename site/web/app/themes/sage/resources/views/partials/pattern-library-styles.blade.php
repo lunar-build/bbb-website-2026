@@ -1,5 +1,5 @@
 {{--
-  Hand-maintained style primitives for the pattern library's dev-only
+  Hand-maintained style primitives for the pattern library's
   "Components" section — buttons and the type scale aren't separate files
   like resources/views/components/*.blade.php, so there's nothing to
   auto-discover. Add a couple of lines here only when a genuinely new style
@@ -13,7 +13,7 @@
 
 <section id="style-buttons" class="c-pattern-library__entry">
   <div class="c-pattern-library__meta">
-    <h2>{{ __('Buttons', 'sage') }}</h2>
+    <h3>{{ __('Buttons', 'sage') }}</h3>
   </div>
 
   <div class="c-pattern-library__preview">
@@ -46,7 +46,7 @@
 
 <section id="style-type-scale" class="c-pattern-library__entry">
   <div class="c-pattern-library__meta">
-    <h2>{{ __('Type scale', 'sage') }}</h2>
+    <h3>{{ __('Type scale', 'sage') }}</h3>
   </div>
 
   <div class="c-pattern-library__preview">

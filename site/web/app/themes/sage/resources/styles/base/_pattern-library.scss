@@ -104,7 +104,8 @@
 .c-pattern-library__meta {
   margin-block-end: 1rem;
 
-  h2 {
+  h2,
+  h3 {
     @extend .u-heading-4;
     display: flex;
     align-items: center;
